@@ -1,6 +1,31 @@
 # 🎨 Draw2Development
 
-> **An AI-powered Sketch-to-Code platform that transforms hand-drawn UI sketches into production-ready frontend code using Computer Vision and Generative AI.**
+> An AI-powered Sketch-to-Code platform that transforms
+> hand-drawn UI sketches into front-end code using
+> Computer Vision and Generative AI.
+
+[![IEEE Xplore](https://img.shields.io/badge/IEEE_Xplore-Published-00629B?style=for-the-badge&logo=ieee&logoColor=white)](https://ieeexplore.ieee.org/document/11823056)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FCICON71191.2026.11823056-blue?style=for-the-badge)](https://doi.org/10.1109/CICON71191.2026.11823056)
+
+---
+
+## 📄 Research Publication
+
+This project formed the basis of our research paper,
+presented at CICON 2026 and published on IEEE Xplore.
+
+### Draw2Development: Converting Hand-Drawn UI Sketches into Front-End Code Using YOLOv8 and LLMs
+
+| Publication Details | Information |
+|:---|:---|
+| **Publisher** | IEEE |
+| **Conference** | CICON 2026 |
+| **Conference Date** | 8–10 October 2026 |
+| **Conference Location** | Gandhinagar, India |
+| **Published on IEEE Xplore** | 18 December 2026 |
+| **DOI** | [10.1109/CICON71191.2026.11823056](https://doi.org/10.1109/CICON71191.2026.11823056) |
+
+[**Read the Research Paper on IEEE Xplore ↗**](https://ieeexplore.ieee.org/document/11823056)
 
 ---
 
