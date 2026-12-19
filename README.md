@@ -197,7 +197,37 @@ This project was collaboratively developed as part of the **B.Tech Semester VII 
 | **Bhargav Makwana** | React frontend development, custom YOLOv8m model training, dataset preparation, annotation, UI component detection pipeline and model evaluation |
 
 Both contributors collaborated in project planning, system design, testing, debugging, documentation, and overall project development.
+## 📚 Citation
 
+If you find this work useful in your research or development,
+please consider citing our paper.
+
+**Dhruvi Patel, Bhargav Makwana, and Deepak Vegda.**
+"Draw2Development: Converting Hand-Drawn UI Sketches Into
+Front-End Code Using YOLOv8 and LLMs."
+2026 International Conference on Converging Intelligence
+(CICON), Gandhinagar, India, 2026, pp. 1–6.
+
+**DOI:** [10.1109/CICON71191.2026.11823056](https://doi.org/10.1109/CICON71191.2026.11823056)
+
+### BibTeX
+
+```bibtex
+@inproceedings{patel2026draw2development,
+  author    = {Patel, Dhruvi and Makwana, Bhargav and Vegda, Deepak},
+  title     = {{Draw2Development}: Converting Hand-Drawn {UI}
+               Sketches Into Front-End Code Using {YOLOv8}
+               and {LLMs}},
+  booktitle = {2026 International Conference on Converging
+               Intelligence (CICON)},
+  year      = {2026},
+  pages     = {1--6},
+  publisher = {IEEE},
+  doi       = {10.1109/CICON71191.2026.11823056}
+}
+```
+
+---
 
 ## 👨‍💻 Authors
 
