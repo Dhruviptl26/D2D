@@ -1,7 +1,9 @@
 from ultralytics import YOLO
 import os
 
-MODEL_PATH = "D:\\ui-detector-D2D\\best.pt"  # Path to your trained YOLO model
+from pathlib import Path
+
+MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "best.pt" # Path to your trained YOLO model
 
 # Load the model once
 model = YOLO(MODEL_PATH)
