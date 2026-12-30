@@ -6,6 +6,17 @@ Turn a hand-drawn UI sketch into front-end code for HTML/CSS, React, Vue.js, or 
 
 Draw2Development is a rapid prototyping tool built as a seventh-semester B.Tech project at **Dharmsinh Desai University**. A custom-trained YOLOv8m detector locates UI components in a sketch. The backend converts those detections into a JSON layout, which Gemini uses to generate code for the selected framework.
 
+## Source code
+
+Both parts of the application are on `main`. Clone the repository once to get both directories.
+
+| Directory | Purpose | Entry point |
+| --- | --- | --- |
+| [backend/](backend/) | Flask API, YOLOv8m detection, JSON layout, and Gemini integration | [app.py](backend/app.py) |
+| [frontend/](frontend/) | React interface for sketch uploads and generated code | [main.jsx](frontend/src/main.jsx) |
+
+The trained YOLO weights and Gemini API key are separate prerequisites. The merged source files do not include either.
+
 ## How it works
 
 1. **Upload** a sketch and select HTML/CSS, React, Vue.js, or Angular.
@@ -20,14 +31,14 @@ For example, a login sketch might contain two text fields and a button. The JSON
 
 | Layer | Technologies |
 | --- | --- |
-| Web interface | React, Tailwind CSS |
+| Web interface | React, CSS |
 | Backend | Python, Flask |
 | Detection and image processing | YOLOv8m, PyTorch, OpenCV, NumPy |
 | Code generation | Google Gemini API |
 | Research tools | Label Studio, Google Colab |
 
 > **Model versions**  
-> The CICON paper reports using `gemini-2.5-flash`. The repository implementation references Gemini 1.5 Flash. Check the model configured in the backend before attempting to reproduce the paper's results.
+> The CICON manuscript reports `gemini-2.5-flash` for code generation. The [backend configuration](backend/config/settings.py) specifies `gemini-1.5-flash`. The original run has not been independently verified. The detection metrics below come from YOLOv8m.
 
 ## Research dataset
 
