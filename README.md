@@ -2,24 +2,17 @@
 
 Turn a hand-drawn UI sketch into front-end code for HTML/CSS, React, Vue.js, or Angular.
 
-[![IEEE Xplore](https://img.shields.io/badge/IEEE_Xplore-Published-00629B?style=for-the-badge&logo=ieee&logoColor=white)](https://ieeexplore.ieee.org/document/11823056)
-[![DOI](https://img.shields.io/badge/DOI-10.1109%2FCICON71191.2026.11823056-blue?style=for-the-badge)](https://doi.org/10.1109/CICON71191.2026.11823056)
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11823056) · [DOI](https://doi.org/10.1109/CICON71191.2026.11823056)
 
 Draw2Development is a rapid prototyping tool built as a seventh-semester B.Tech project at **Dharmsinh Desai University**. A custom-trained YOLOv8m detector locates UI components in a sketch. The backend converts those detections into a JSON layout, which Gemini uses to generate code for the selected framework.
 
 ## How it works
 
-Upload a sketch, choose an output format, and review the generated code in the web interface.
-
-```mermaid
-flowchart TD
-    A[Uploaded sketch] --> B[Image preprocessing]
-    B --> C[YOLOv8m component detection]
-    C --> D[Parse layout into JSON]
-    D --> E[Gemini code generation]
-    F[Selected framework] --> E
-    E --> G[Display front-end code]
-```
+1. **Upload** a sketch and select HTML/CSS, React, Vue.js, or Angular.
+2. **Detect** UI components in the preprocessed image using YOLOv8m.
+3. **Build** a JSON layout from component labels and bounding boxes.
+4. **Generate** code with Gemini using the layout and selected framework.
+5. **Review** the generated code in the web interface.
 
 For example, a login sketch might contain two text fields and a button. The JSON records each component's type and position so the generator can place the button below the fields. You can inspect the JSON to see whether a missing field was lost during detection or code generation.
 
