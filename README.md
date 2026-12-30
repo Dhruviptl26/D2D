@@ -15,17 +15,53 @@ Both parts of the application are on `main`. Clone the repository once to get bo
 | [backend/](backend/) | Flask API, YOLOv8m detection, JSON layout, and Gemini integration | [app.py](backend/app.py) |
 | [frontend/](frontend/) | React interface for sketch uploads and generated code | [main.jsx](frontend/src/main.jsx) |
 
-The trained YOLO weights and Gemini API key are separate prerequisites. The merged source files do not include either.
+The trained weights are included at [backend/models/best.pt](backend/models/best.pt) (49.64 MiB). The YOLO service locates them relative to its own file.
 
-## How it works
+**Current status** — The React interface shows sample code. Its [Generate Code handler](frontend/src/D2D.jsx) simulates generation. Use the Flask endpoint below to test the actual pipeline.
 
-1. **Upload** a sketch and select HTML/CSS, React, Vue.js, or Angular.
-2. **Detect** UI components in the preprocessed image using YOLOv8m.
-3. **Build** a JSON layout from component labels and bounding boxes.
-4. **Generate** code with Gemini using the layout and selected framework.
-5. **Review** the generated code in the web interface.
+## Local setup on Windows
 
-For example, a login sketch might contain two text fields and a button. The JSON records each component's type and position so the generator can place the button below the fields. You can inspect the JSON to see whether a missing field was lost during detection or code generation.
+Use PowerShell with Git, Python 3.12 and Node.js 22. Run the first two commands only for a fresh clone.
+
+```powershell
+git clone https://github.com/Dhruviptl26/D2D.git
+Set-Location D2D
+```
+
+### Backend
+
+From the repository root, install the dependencies. The settings module also needs `python-dotenv`, which is missing from the current requirements file.
+
+```powershell
+Set-Location backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt python-dotenv
+.\.venv\Scripts\python.exe -c "from services.yolo_services import model; print(model.names)"
+```
+
+The last command loads the weights and prints the class names without calling Gemini. Create a local `backend/.env` file containing `GEMINI_API_KEY=your_key_here`. Keep it out of Git. Check [settings.py](backend/config/settings.py) and select a model available to your API key before testing generation.
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Keep this development server local. In a second terminal, replace the example path with your sketch and send a multipart request.
+
+```powershell
+curl.exe -F "image=@C:\path\to\sketch.png" -F "language=React" http://127.0.0.1:5000/generate
+```
+
+Flask runs YOLO detection, converts the boxes to JSON, and sends the layout and requested language to Gemini. A successful response contains `status`, `language`, and `generated_code`.
+
+### Frontend demo
+
+From the repository root in a separate terminal, run the following commands and open the local URL printed by Vite.
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
 
 ## Technology stack
 
